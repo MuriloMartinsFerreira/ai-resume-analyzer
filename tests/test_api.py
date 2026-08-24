@@ -23,8 +23,16 @@ def test_analyze_rejects_non_pdf():
             )
         },
         data={
-            "job_title": "Software Engineer",
-            "job_description": "Python developer with SQL experience."
+            "title": "Software Engineer",
+            "company": "Tech Company",
+            "description": "Develop software applications.",
+            "required_skills": "Python, SQL, Git",
+            "desired_skills": "Docker",
+            "responsibilities": "Develop APIs, Write tests",
+            "requirements": "Knowledge of OOP",
+            "location": "Goiania",
+            "employment_type": "Internship",
+            "level": "Intern"
         }
     )
     

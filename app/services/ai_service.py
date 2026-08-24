@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from app.schemas.resume_analysis import ResumeAnalysis
+from app.schemas.analysis import Job
 
 load_dotenv()
 
@@ -20,8 +21,7 @@ def get_client() -> OpenAI:
 
 def analyse_resume(
     resume_text: str,
-    job_title: str,
-    job_description: str
+    job: Job,
 ) -> ResumeAnalysis:
    
     client = get_client()
@@ -36,11 +36,8 @@ provided in the resume and job description.
 
 Do not invent experience, skills, education or qualifications.
 
-JOB TITLE:
-{job_title}
-
 JOB DESCRIPTION:
-{job_description}
+{job}
 
 RESUME:
 {resume_text}

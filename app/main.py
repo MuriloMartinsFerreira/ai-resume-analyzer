@@ -55,7 +55,7 @@ async def analyze_resume(
         title=title,
         company=company,
         description=description,
-        required_skills=split_form_field(required_skills),
+        required_skills= list[str] = Form([]),
         desired_skills=split_form_field(desired_skills),
         responsibilities=split_form_field(responsibilities),
         requirements=split_form_field(requirements),

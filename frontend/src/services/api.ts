@@ -12,7 +12,6 @@ interface AnalyzeData {
 
   responsibilities: string[];
   requirements: string[];
-  benefits: string[];
 
   location: string;
   employmentType: string;

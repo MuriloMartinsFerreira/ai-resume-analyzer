@@ -1,25 +1,14 @@
-import type { AnalyzeResponse } from "../types/api";
+import type {
+  AnalyzeRequest,
+  AnalyzeResponse
+} from "../types/api";
 
-interface AnalyzeData {
-  file: File;
 
-  title: string;
-  company: string;
-  description: string;
+const API_URL = "http://127.0.0.1:8000";
 
-  requiredSkills: string[];
-  desiredSkills: string[];
-
-  responsibilities: string[];
-  requirements: string[];
-
-  location: string;
-  employmentType: string;
-  level: string;
-}
 
 export async function analyzeResume(
-  data: AnalyzeData
+  data: AnalyzeRequest
 ): Promise<AnalyzeResponse> {
 
   const formData = new FormData();
@@ -47,22 +36,34 @@ export async function analyzeResume(
   });
 
   formData.append("location", data.location);
-  formData.append("employment_type", data.employmentType);
+
+  formData.append(
+    "employment_type",
+    data.employmentType
+  );
+
   formData.append("level", data.level);
 
+
   const response = await fetch(
-    "http://127.0.0.1:8000/analyze",
+    `${API_URL}/analyze`,
     {
       method: "POST",
-      body: formData,
+      body: formData
     }
   );
 
+
   if (!response.ok) {
+
+    const error = await response.json();
+
     throw new Error(
+      error.detail ||
       "Failed to analyze resume."
     );
   }
+
 
   return response.json();
 }

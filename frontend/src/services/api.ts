@@ -56,13 +56,17 @@ export async function analyzeResume(
 
   if (!response.ok) {
 
-    const error = await response.json();
+  const error = await response.json();
 
-    throw new Error(
-      error.detail ||
-      "Failed to analyze resume."
-    );
-  }
+  console.error(
+    "API Error:",
+    error
+  );
+
+  throw new Error(
+    JSON.stringify(error)
+  );
+}
 
 
   return response.json();

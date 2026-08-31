@@ -35,11 +35,11 @@ async def analyze_resume(
     company: str | None = Form(...),
     description: str = Form(...),
     
-    required_skills: str = Form([]),
-    desired_skills: str = Form([]),
+    required_skills: list[str] = Form([]),
+    desired_skills: list[str] = Form([]),
     
-    responsibilities: str = Form([]),
-    requirements: str = Form([]),
+    responsibilities: list[str] = Form([]),
+    requirements: list[str] = Form([]),
     
     location: str | None = Form(None),
     employment_type: str | None = Form(None),
@@ -84,4 +84,3 @@ async def analyze_resume(
         "filename" : file.filename,
         "analysis": analysis
     }
-    

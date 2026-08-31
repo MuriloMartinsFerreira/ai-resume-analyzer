@@ -6,7 +6,6 @@ export interface Job {
   desired_skills: string[];
   responsibilities: string[];
   requirements: string[];
-  benefits: string[];
   location?: string;
   employment_type?: string;
   level?: string;

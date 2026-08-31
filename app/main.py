@@ -35,11 +35,11 @@ async def analyze_resume(
     company: str | None = Form(...),
     description: str = Form(...),
     
-    required_skills: str = Form(""),
-    desired_skills: str = Form(""),
+    required_skills: str = Form([]),
+    desired_skills: str = Form([]),
     
-    responsibilities: str = Form(""),
-    requirements: str = Form(""),
+    responsibilities: str = Form([]),
+    requirements: str = Form([]),
     
     location: str | None = Form(None),
     employment_type: str | None = Form(None),
@@ -66,10 +66,10 @@ async def analyze_resume(
         title=title,
         company=company,
         description=description,
-        required_skills=split_form_field(required_skills),
-        desired_skills=split_form_field(desired_skills),
-        responsibilities=split_form_field(responsibilities),
-        requirements=split_form_field(requirements),
+        required_skills=required_skills,
+        desired_skills=desired_skills,
+        responsibilities=responsibilities,
+        requirements=requirements,
         location=location,
         employment_type=employment_type,
         level=level
@@ -85,9 +85,3 @@ async def analyze_resume(
         "analysis": analysis
     }
     
-def split_form_field(value: str) -> list[str]:
-    return [
-        item.strip()
-        for item in value.split(",")
-        if item.strip()
-    ]

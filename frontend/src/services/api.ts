@@ -47,10 +47,6 @@ export async function analyzeResume(
     formData.append("requirements", item);
   });
 
-  data.benefits.forEach((item) => {
-    formData.append("benefits", item);
-  });
-
   formData.append("location", data.location);
   formData.append("employment_type", data.employmentType);
   formData.append("level", data.level);

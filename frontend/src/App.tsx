@@ -1,3 +1,5 @@
+import ResumeUpload from "./components/ResumeUpload";
+
 import { useState } from "react";
 
 import { analyzeResume } from "./services/api";
@@ -154,36 +156,10 @@ function App() {
         onSubmit={handleSubmit}
       >
 
-        <section>
-
-          <h2>
-            Your Resume
-          </h2>
-
-
-          <input
-            type="file"
-            accept=".pdf"
-            onChange={(event) => {
-
-              const selectedFile =
-                event.target.files?.[0] ?? null;
-
-              setFile(selectedFile);
-
-            }}
-          />
-
-
-          {file && (
-
-            <p>
-              Selected file: {file.name}
-            </p>
-
-          )}
-
-        </section>
+        <ResumeUpload
+            file={file}
+          onFileChange={setFile}
+        />
 
 
         <section>

@@ -31,9 +31,12 @@ export interface AnalyzeResponse {
   analysis: ResumeAnalysis;
 }
 
-export interface AnalyzeRequest {
+export interface AnalyzeRequest
+  extends JobFormData {
   file: File;
+}
 
+export interface JobFormData {
   title: string;
   company: string;
   description: string;

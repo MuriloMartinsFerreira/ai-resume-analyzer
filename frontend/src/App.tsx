@@ -4,8 +4,11 @@ import { useState } from "react";
 
 import { analyzeResume } from "./services/api";
 
+import JobForm from "./components/JobForm";
+
 import type {
-  AnalyzeResponse
+  AnalyzeResponse,
+  JobFormData
 } from "./types/api";
 
 
@@ -14,15 +17,22 @@ function App() {
   const [file, setFile] =
     useState<File | null>(null);
 
-  const [title, setTitle] =
-    useState("");
+  const [job, setJob] =
+  useState<JobFormData>({
+    title: "",
+    company: "",
+    description: "",
 
-  const [company, setCompany] =
-    useState("");
+    requiredSkills: [],
+    desiredSkills: [],
 
-  const [description, setDescription] =
-    useState("");
+    responsibilities: [],
+    requirements: [],
 
+    location: "",
+    employmentType: "",
+    level: "",
+  });
 
   const [loading, setLoading] =
     useState(false);
@@ -51,8 +61,7 @@ function App() {
     }
 
 
-    if (!title.trim()) {
-
+    if (!job.title.trim()) {
       setError(
         "Please enter the job title."
       );
@@ -61,8 +70,7 @@ function App() {
     }
 
 
-    if (!description.trim()) {
-
+    if (!job.description.trim()) {
       setError(
         "Please enter the job description."
       );
@@ -80,31 +88,9 @@ function App() {
       setResult(null);
 
 
-      const response =
-        await analyzeResume({
-
-          file,
-
-          title,
-
-          company,
-
-          description,
-
-          requiredSkills: [],
-
-          desiredSkills: [],
-
-          responsibilities: [],
-
-          requirements: [],
-
-          location: "",
-
-          employmentType: "",
-
-          level: ""
-
+      const response = await analyzeResume({
+        file,
+        ...job,
         });
 
 
@@ -162,72 +148,10 @@ function App() {
         />
 
 
-        <section>
-
-          <h2>
-            Job Information
-          </h2>
-
-
-          <div>
-
-            <label htmlFor="title">
-              Job Title *
-            </label>
-
-            <input
-              id="title"
-              type="text"
-              value={title}
-              onChange={(event) =>
-                setTitle(
-                  event.target.value
-                )
-              }
-            />
-
-          </div>
-
-
-          <div>
-
-            <label htmlFor="company">
-              Company
-            </label>
-
-            <input
-              id="company"
-              type="text"
-              value={company}
-              onChange={(event) =>
-                setCompany(
-                  event.target.value
-                )
-              }
-            />
-
-          </div>
-
-
-          <div>
-
-            <label htmlFor="description">
-              Job Description *
-            </label>
-
-            <textarea
-              id="description"
-              value={description}
-              onChange={(event) =>
-                setDescription(
-                  event.target.value
-                )
-              }
-            />
-
-          </div>
-
-        </section>
+        <JobForm
+          data={job}
+          onChange={setJob}
+        />
 
 
         {error && (

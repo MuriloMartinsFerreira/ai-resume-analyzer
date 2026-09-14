@@ -8,6 +8,8 @@ import { analyzeResume } from "./services/api";
 
 import JobForm from "./components/JobForm";
 
+import "./App.css";
+
 import type {
   AnalyzeResponse,
   JobFormData
@@ -123,71 +125,69 @@ function App() {
 
 
   return (
+    <div className="app">
 
-    <main>
+      <header className="app-header">
+        <div className="app-header-content">
+          <h1>AI Resume Analyzer</h1>
 
-      <header>
-
-        <h1>
-          AI Resume Analyzer
-        </h1>
-
-        <p>
-          Analyze how well your resume
-          matches a job opportunity.
-        </p>
-
+          <p>
+            Analyze how well your resume matches a job opportunity.
+          </p>
+        </div>
       </header>
 
 
-      <form
-        onSubmit={handleSubmit}
-      >
+      <main className="app-main">
 
-        <ResumeUpload
-            file={file}
-          onFileChange={setFile}
-        />
-
-
-        <JobForm
-          data={job}
-          onChange={setJob}
-        />
-
-
-        {error && (
-
-          <p role="alert">
-
-            {error}
-
-          </p>
-
-        )}
-
-
-        <button
-          type="submit"
-          disabled={loading}
+        <form
+          className="analysis-form"
+          onSubmit={handleSubmit}
         >
 
-          {loading
-            ? "Analyzing..."
-            : "Analyze Resume"}
+          <ResumeUpload
+            file={file}
+            onFileChange={setFile}
+          />
 
-        </button>
+          <JobForm
+            data={job}
+            onChange={setJob}
+          />
+
+          {error && (
+            <p
+              className="error-message"
+              role="alert"
+            >
+              {error}
+            </p>
+          )}
+
+          <div className="form-actions">
+
+            <button
+              className="analyze-button"
+              type="submit"
+              disabled={loading}
+            >
+              {loading
+                ? "Analyzing..."
+                : "Analyze Resume"}
+            </button>
+
+          </div>
+
+        </form>
 
 
-      </form>
+        {result && (
+          <AnalysisResult result={result} />
+        )}
 
+      </main>
 
-      {result && (
-        <AnalysisResult result={result} />
-      )}
-
-    </main>
-
+    </div>
   );
 
 }

@@ -2,11 +2,21 @@
   margin-top: 40px;
   padding: 30px;
   border-radius: 12px;
-  background: #1e1f25;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.analysis-result h2 {
-  margin-bottom: 30px;
+.analysis-result h2,
+.analysis-result h3 {
+  color: #111827;
+}
+
+.analysis-result p,
+.analysis-result li {
+  color: #374151;
 }
 
 .score-container {
@@ -37,7 +47,9 @@
 .skill-list {
   padding: 20px;
   border-radius: 8px;
-  background: #282930;
+
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
 }
 
 .skill-list ul {

@@ -1,5 +1,7 @@
 import ResumeUpload from "./components/ResumeUpload";
 
+import AnalysisResult from "./components/AnalysisResult";
+
 import { useState } from "react";
 
 import { analyzeResume } from "./services/api";
@@ -181,101 +183,7 @@ function App() {
 
 
       {result && (
-
-        <section>
-
-          <h2>
-            Analysis Result
-          </h2>
-
-
-          <h3>
-            Score: {result.analysis.score}
-          </h3>
-
-
-          <p>
-            {result.analysis.summary}
-          </p>
-
-
-          <h4>
-            Matched Skills
-          </h4>
-
-          <ul>
-
-            {result.analysis.matched_skills.map(
-              (skill) => (
-
-                <li key={skill}>
-                  {skill}
-                </li>
-
-              )
-            )}
-
-          </ul>
-
-
-          <h4>
-            Missing Skills
-          </h4>
-
-          <ul>
-
-            {result.analysis.missing_skills.map(
-              (skill) => (
-
-                <li key={skill}>
-                  {skill}
-                </li>
-
-              )
-            )}
-
-          </ul>
-
-
-          <h4>
-            Strengths
-          </h4>
-
-          <ul>
-
-            {result.analysis.strengths.map(
-              (strength) => (
-
-                <li key={strength}>
-                  {strength}
-                </li>
-
-              )
-            )}
-
-          </ul>
-
-
-          <h4>
-            Recommendations
-          </h4>
-
-          <ul>
-
-            {result.analysis.recommendations.map(
-              (recommendation) => (
-
-                <li key={recommendation}>
-                  {recommendation}
-                </li>
-
-              )
-            )}
-
-          </ul>
-
-        </section>
-
+        <AnalysisResult result={result} />
       )}
 
     </main>

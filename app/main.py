@@ -2,8 +2,10 @@ from fastapi import FastAPI, File, UploadFile, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.services.pdf_service import extract_text_from_pdf
-from app.services.ai_service import analyse_resume
+from app.services.ai_service import analyse_resume, AIServiceError
 from app.schemas.analysis import Job
+
+MAX_FILE_SIZE = 5 * 1024 * 1024
 
 app = FastAPI(
     title="AI Resume Analyzer",
@@ -14,7 +16,8 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173"
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -28,7 +31,7 @@ def root():
     }
     
 @app.post("/analyze")
-async def analyze_resume(
+def analyze_resume(
     file: UploadFile = File(...),
     
     title: str = Form(...),
@@ -52,9 +55,15 @@ async def analyze_resume(
             detail="The upload file must be a pdf."
         )
         
-    file_bytes = await file.read()
+    file_bytes = file.file.read(MAX_FILE_SIZE + 1)
+
+    if len(file_bytes) > MAX_FILE_SIZE:
+        raise HTTPException(status_code=413, detail="The PDF must be at most 5 MB.")
     
-    resume_text = extract_text_from_pdf(file_bytes)
+    try:
+        resume_text = extract_text_from_pdf(file_bytes)
+    except Exception:
+        raise HTTPException(status_code=400, detail="The file is not a valid PDF.")
 
     if not resume_text:
         raise HTTPException(
@@ -75,10 +84,10 @@ async def analyze_resume(
         level=level
     )
     
-    analysis = analyse_resume(
-        resume_text=resume_text,
-        job=job
-    )
+    try:
+        analysis = analyse_resume(resume_text=resume_text, job=job)
+    except AIServiceError as error:
+        raise HTTPException(status_code=502, detail=str(error))
     
     return {
         "filename" : file.filename,

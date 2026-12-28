@@ -1,4 +1,5 @@
 from io import BytesIO
+from app.services.ai_service import AIServiceError
 from unittest.mock import patch
 import fitz
 from app.schemas.resume_analysis import ResumeAnalysis
@@ -68,3 +69,16 @@ def test_analyze_accepts_empty_company():
 
     assert response.status_code == 200
     assert response.json()["analysis"]["score"] == 70
+
+
+def test_analyze_rejects_broken_pdf():
+    assert post_pdf(b"broken").status_code == 400
+
+
+def test_analyze_rejects_large_file():
+    assert post_pdf(b"0" * (5 * 1024 * 1024 + 1)).status_code == 413
+
+
+def test_analyze_reports_ai_failure():
+    with patch("app.main.analyse_resume", side_effect=AIServiceError("down")):
+        assert post_pdf(make_pdf()).status_code == 502

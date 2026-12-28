@@ -55,7 +55,7 @@ Return the result using the required structured format.
 """
 
     response = client.responses.parse(
-        model="gpt-5-mini",
+        model=os.getenv("OPENAI_MODEL", "gpt-6.1-terra"),
         input=prompt,
         text_format=ResumeAnalysis,
     )

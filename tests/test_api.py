@@ -1,4 +1,7 @@
 from io import BytesIO
+from unittest.mock import patch
+import fitz
+from app.schemas.resume_analysis import ResumeAnalysis
 from fastapi.testclient import TestClient
 from app.main import app
 
@@ -40,3 +43,28 @@ def test_analyze_rejects_non_pdf():
     assert response.json()["detail"] == (
         "The upload file must be a pdf."
     )
+
+def make_pdf() -> bytes:
+    document = fitz.open()
+    document.new_page().insert_text((72, 72), "Python developer")
+    return document.tobytes()
+
+
+def post_pdf(content: bytes):
+    return client.post(
+        "/analyze",
+        files={"file": ("cv.pdf", content, "application/pdf")},
+        data={"title": "Dev", "company": "", "description": "Build APIs"},
+    )
+
+
+def test_analyze_accepts_empty_company():
+    result = ResumeAnalysis(
+        score=70, summary="ok", matched_skills=[], missing_skills=[],
+        strengths=[], recommendations=[],
+    )
+    with patch("app.main.analyse_resume", return_value=result):
+        response = post_pdf(make_pdf())
+
+    assert response.status_code == 200
+    assert response.json()["analysis"]["score"] == 70

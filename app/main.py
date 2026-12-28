@@ -32,7 +32,7 @@ async def analyze_resume(
     file: UploadFile = File(...),
     
     title: str = Form(...),
-    company: str | None = Form(...),
+    company: str | None = Form(None),
     description: str = Form(...),
     
     required_skills: list[str] = Form([]),

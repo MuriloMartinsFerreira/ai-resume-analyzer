@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 interface TagInputProps {
   label: string;
@@ -14,6 +14,7 @@ function TagInput({
   placeholder = "Type and press Enter",
 }: TagInputProps) {
   const [inputValue, setInputValue] = useState("");
+  const id = useId();
 
   function addValue() {
     const value = inputValue.trim();
@@ -55,10 +56,10 @@ function TagInput({
   }
 
   return (
-    <div>
-      <label>{label}</label>
+    <div className="tag-input">
+      <label htmlFor={id}>{label}</label>
 
-      <div>
+      <div className="chips">
         {values.map((value) => (
           <span key={value}>
             {value}
@@ -74,8 +75,10 @@ function TagInput({
         ))}
       </div>
 
-      <div>
+      <div className="tag-row">
         <input
+          id={id}
+          onBlur={addValue}
           type="text"
           value={inputValue}
           placeholder={placeholder}

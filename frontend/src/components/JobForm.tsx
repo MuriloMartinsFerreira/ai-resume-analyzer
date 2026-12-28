@@ -28,15 +28,15 @@ function JobForm({
 
 
   return (
-    <section>
+    <section className="panel job-form">
 
-      <h2>Job Information</h2>
+      <h2>Job details</h2>
 
 
       <div>
 
         <label htmlFor="title">
-          Job Title *
+          Job title *
         </label>
 
         <input
@@ -78,7 +78,7 @@ function JobForm({
       <div>
 
         <label htmlFor="description">
-          Job Description *
+          Job description *
         </label>
 
         <textarea
@@ -96,7 +96,7 @@ function JobForm({
 
 
       <TagInput
-        label="Required Skills"
+        label="Required skills"
         values={data.requiredSkills}
         onChange={(values) =>
           updateField(
@@ -109,7 +109,7 @@ function JobForm({
 
 
       <TagInput
-        label="Desired Skills"
+        label="Desired skills"
         values={data.desiredSkills}
         onChange={(values) =>
           updateField(
@@ -170,7 +170,7 @@ function JobForm({
       <div>
 
         <label htmlFor="employmentType">
-          Employment Type
+          Employment type
         </label>
 
         <select

@@ -1,3 +1,4 @@
+import { useEffect, useRef, type CSSProperties } from "react";
 import type { AnalyzeResponse } from "../types/api";
 import "./AnalysisResult.css";
 
@@ -9,20 +10,28 @@ function AnalysisResult({
   result,
 }: AnalysisResultProps) {
   const { analysis } = result;
+  const section = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    section.current?.scrollIntoView({ block: "start" });
+  }, [result]);
 
   return (
-    <section className="analysis-result">
+    <section className="analysis-result panel" ref={section}>
 
       <h2>Analysis Result</h2>
 
       <div className="score-container">
 
-        <div className="score">
-          {analysis.score}/100
+        <div
+          className="score"
+          style={{ "--score": analysis.score } as CSSProperties}
+        >
+          <span>{analysis.score}/100</span>
         </div>
 
         <span className="score-label">
-          Compatibility Score
+          Compatibility score
         </span>
 
       </div>
@@ -44,7 +53,7 @@ function AnalysisResult({
         <div className="skill-list">
 
           <h3>
-            ✓ Matched Skills
+            ✓ Matched skills
           </h3>
 
           {analysis.matched_skills.length > 0 ? (
@@ -73,7 +82,7 @@ function AnalysisResult({
         <div className="skill-list">
 
           <h3>
-            ✗ Missing Skills
+            ✗ Missing skills
           </h3>
 
           {analysis.missing_skills.length > 0 ? (

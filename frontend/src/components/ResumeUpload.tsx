@@ -1,49 +1,58 @@
+import { useState } from "react";
+
 interface ResumeUploadProps {
   file: File | null;
   onFileChange: (file: File | null) => void;
 }
 
-function ResumeUpload({
-  file,
-  onFileChange,
-}: ResumeUploadProps) {
+function ResumeUpload({ file, onFileChange }: ResumeUploadProps) {
+  const [error, setError] = useState("");
+  const [dragging, setDragging] = useState(false);
 
-  function handleFileChange(
-    event: React.ChangeEvent<HTMLInputElement>
-  ) {
-    const selectedFile =
-      event.target.files?.[0] ?? null;
+  function select(selected: File | undefined) {
+    if (!selected) return;
 
-    if (!selectedFile) {
-      onFileChange(null);
-      return;
-    }
+    const problem =
+      selected.type !== "application/pdf"
+        ? "Choose a PDF file."
+        : selected.size > 5 * 1024 * 1024
+          ? "The PDF must be at most 5 MB."
+          : "";
 
-    if (selectedFile.type !== "application/pdf") {
-      alert("Please select a PDF file.");
-      event.target.value = "";
-      onFileChange(null);
-      return;
-    }
-
-    onFileChange(selectedFile);
+    setError(problem);
+    onFileChange(problem ? null : selected);
   }
 
   return (
-    <section>
-      <h2>Your Resume</h2>
+    <section className="panel">
+      <h2>Your resume</h2>
 
-      <input
-        type="file"
-        accept=".pdf"
-        onChange={handleFileChange}
-      />
+      <label
+        className={dragging ? "dropzone dragging" : "dropzone"}
+        onDragOver={(event) => {
+          event.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(event) => {
+          event.preventDefault();
+          setDragging(false);
+          select(event.dataTransfer.files[0]);
+        }}
+      >
+        <input
+          type="file"
+          accept=".pdf,application/pdf"
+          onChange={(event) => {
+            select(event.target.files?.[0]);
+            event.target.value = "";
+          }}
+        />
+        <strong>{file ? file.name : "Drop your PDF here or click to choose"}</strong>
+        <span>{file ? "Click to replace it" : "PDF up to 5 MB"}</span>
+      </label>
 
-      {file && (
-        <p>
-          Selected file: {file.name}
-        </p>
-      )}
+      {error && <p className="error-message" role="alert">{error}</p>}
     </section>
   );
 }

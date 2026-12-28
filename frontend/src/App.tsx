@@ -172,8 +172,8 @@ function App() {
               disabled={loading}
             >
               {loading
-                ? "Analyzing..."
-                : "Analyze Resume"}
+                ? "Analyzing…"
+                : "Analyze resume"}
             </button>
 
           </div>

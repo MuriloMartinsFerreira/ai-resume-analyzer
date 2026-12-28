@@ -1,68 +1,11 @@
-.analysis-result {
-  margin-top: 40px;
-  padding: 30px;
-  border-radius: 12px;
-
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-.analysis-result h2,
-.analysis-result h3 {
-  color: #111827;
-}
-
-.analysis-result p,
-.analysis-result li {
-  color: #374151;
-}
-
-.score-container {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
+.analysis-result { margin-top: 28px; overflow-wrap: anywhere; line-height: 1.55; }
+.score-container { display: grid; justify-items: center; gap: 8px; margin-bottom: 20px; }
 .score {
-  font-size: 48px;
-  font-weight: bold;
+  width: 140px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--accent) calc(var(--score) * 1%), var(--page) 0);
 }
-
-.score-label {
-  display: block;
-  margin-top: 5px;
-}
-
-.analysis-section {
-  margin-top: 30px;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.skill-list {
-  padding: 20px;
-  border-radius: 8px;
-
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-}
-
-.skill-list ul {
-  padding-left: 20px;
-}
-
-.strengths,
-.recommendations {
-  padding-left: 20px;
-}
-
-@media (max-width: 700px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.score span { width: 112px; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; }
+.score-label { color: var(--muted); }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.skill-list { padding: 0 16px; border-radius: 8px; background: #f2f9f8; }
+.skill-list + .skill-list { background: #fff7ed; }

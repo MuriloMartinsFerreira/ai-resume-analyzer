@@ -4,7 +4,8 @@ import type {
 } from "../types/api";
 
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL =
+  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
 
 
 export async function analyzeResume(
@@ -45,29 +46,26 @@ export async function analyzeResume(
   formData.append("level", data.level);
 
 
-  const response = await fetch(
-    `${API_URL}/analyze`,
-    {
-      method: "POST",
-      body: formData
-    }
-  );
+  let response: Response;
 
+  try {
+    response = await fetch(`${API_URL}/analyze`, {
+      method: "POST",
+      body: formData,
+    });
+  } catch {
+    throw new Error("Could not reach the server. Check that the backend is running.");
+  }
 
   if (!response.ok) {
+    const body = await response.json().catch(() => null);
 
-  const error = await response.json();
-
-  console.error(
-    "API Error:",
-    error
-  );
-
-  throw new Error(
-    JSON.stringify(error)
-  );
-}
-
+    throw new Error(
+      typeof body?.detail === "string"
+        ? body.detail
+        : `The analysis failed (error ${response.status}). Check the fields and try again.`
+    );
+  }
 
   return response.json();
 }

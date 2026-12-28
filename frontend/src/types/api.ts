@@ -1,19 +1,3 @@
-export interface Job {
-  title: string;
-  company?: string | null;
-  description: string;
-
-  required_skills: string[];
-  desired_skills: string[];
-
-  responsibilities: string[];
-  requirements: string[];
-
-  location?: string | null;
-  employment_type?: string | null;
-  level?: string | null;
-}
-
 export interface ResumeAnalysis {
   score: number;
   summary: string;
@@ -27,7 +11,6 @@ export interface ResumeAnalysis {
 
 export interface AnalyzeResponse {
   filename: string;
-  job: Job;
   analysis: ResumeAnalysis;
 }
 
